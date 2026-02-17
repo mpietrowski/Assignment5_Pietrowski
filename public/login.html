@@ -1,0 +1,68 @@
+<!-- Create a login page -->
+ <!DOCTYPE html>
+     <html lang="en">
+    <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Login</title>
+    </head>
+        <body>
+
+         <!-- Page Heading -->
+        <h1>Login Page</h1>
+
+        <!-- This section collects the username and password. The button trggjers the login JavaScript function -->
+        <form id="loginForm">
+
+         <!-- Username input -->
+         <label for="username">Username:</label>
+         <input type="text" id="username" name="username" required>
+         <br><br>
+
+         <!-- Password Input -->
+         <label for="password">Password:</label>
+         <input type="password" id="password" name="password" required>
+         <br><br>
+
+         <!-- Button that calls the the login when clicked -->
+         <button type="button" onclick="login()">Login</button>
+         </form>
+
+        <script>
+
+         //Collects user input and sends request to the server
+         function login() {
+           const username = document.getElementById('username').value;
+           const password = document.getElementById('password').value;
+
+
+           //Sends login data to the server
+           fetch('/login', {
+             method: 'POST',
+             headers: {
+               'Content-Type': 'application/x-www-form-urlencoded',
+             },
+             body: `username=${username}&password=${password}`,
+           })
+
+           //Allows access if inputs are true. Denies access if data is false
+           .then(response => response.json())
+           .then(data => {
+             if (data.success) {
+               alert('You have permissions to enter.');
+             } else {
+               alert('You do not have permissions to enter.');
+               //Throws an error if the login fails.I changed the wording up a little bit
+               throw new Error('Invalid login, username or password is wrong.');
+             }
+           })
+
+           //Catches and logs any errors. Displays Invalid login, username or password is wrong in console
+           .catch(error => {
+             console.error('Login Error:', error.message);
+           });
+         }
+
+       </script>
+    </body>
+ </html>
